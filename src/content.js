@@ -32,7 +32,6 @@ export const SECTIONS = [
       {
         type: 'profile',
         img: '/media/avatar.jpg',
-        text: 'This page is a map of what’s in my head: code, a guitar, an underwater vehicle, Arduinos on a shelf. All of it comes from the same curiosity, and there’s a real project behind each part.',
       },
       {
         type: 'facts',

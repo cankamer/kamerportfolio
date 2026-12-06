@@ -23,7 +23,8 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
   --mono: "JetBrains Mono", ui-monospace, monospace;
-  --sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif; /* Helvetica where installed (Apple); Arial on Windows/Android */
+  --inter: "Inter Variable", Inter, system-ui, sans-serif; /* only for the Haneko card, in Haneko's own face */
   --serif: "Fraunces Variable", Fraunces, Georgia, serif;
   --gutter: clamp(16px, 2.6vw, 44px);
 }
@@ -73,7 +74,7 @@ img { max-width: 100%; }
 }
 .hero-enter:hover { background: var(--clay); }
 .ld-word {
-  align-self: end; margin: 0 0 calc(28px - 0.6vw); font-size: 29.45vw; line-height: 0.82; font-weight: 800; letter-spacing: -0.075em; white-space: nowrap;
+  align-self: end; margin: 0 0 calc(28px - 0.6vw); font-size: 27.6vw; line-height: 0.82; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap;
   display: flex; overflow: hidden; padding-bottom: 0.02em;
 }
 .ld-word > span { display: inline-block; transform: translateY(105%); animation: up 1.1s var(--ease-out) forwards; }
@@ -318,7 +319,7 @@ a.card .card-top { padding-right: 26px; }
 /* Haneko's health score card (its own light-theme tokens: Inter, #fefeff surface, 12px radius, card shadow);
    the whole card is zoomed with the site's text scale so its proportions stay as in the app */
 .hk-wrap { background: #fcfcfc; }
-.hk-card { zoom: var(--t); container-type: inline-size; margin: 16px; padding: 16px; border-radius: 12px; border: 1px solid rgb(204 203 206 / 0.5); background: #fefeff; box-shadow: 0 1px 2px 0 rgb(44 47 51 / 0.05), 0 1px 3px 0 rgb(44 47 51 / 0.06); font-family: var(--sans); color: #1c1c1f; }
+.hk-card { zoom: var(--t); container-type: inline-size; margin: 16px; padding: 16px; border-radius: 12px; border: 1px solid rgb(204 203 206 / 0.5); background: #fefeff; box-shadow: 0 1px 2px 0 rgb(44 47 51 / 0.05), 0 1px 3px 0 rgb(44 47 51 / 0.06); font-family: var(--inter); color: #1c1c1f; }
 .hk-row { display: flex; align-items: center; gap: 20px; }
 .hk-gauge { position: relative; width: 92px; height: 92px; flex: none; }
 .hk-gauge svg { display: block; overflow: visible; }
@@ -333,7 +334,7 @@ a.card .card-top { padding-right: 26px; }
 .hk-head h4 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0; }
 .hk-band { font-size: 16px; font-weight: 700; line-height: 1; color: var(--band); opacity: 0; transform: translateY(4px); transition: opacity 0.3s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
 .hk-why { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: none; }
-.hk-btn { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; font: 600 12px var(--sans); color: #1c1c1f; cursor: pointer; transition: background 0.2s; }
+.hk-btn { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; font: 600 12px var(--inter); color: #1c1c1f; cursor: pointer; transition: background 0.2s; }
 .hk-btn:hover { background: rgb(204 203 206 / 0.2); }
 .hk-btn svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
 .hk-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -412,7 +413,7 @@ a.card .card-top { padding-right: 26px; }
   .ld-blurb { font-size: calc(16px * var(--t)); }
   .hero-enter { justify-items: start; }
   .hero-enter::before { display: none; }
-  .ld-word { font-size: 30.6vw; }
+  .ld-word { font-size: 26.4vw; }
   /* phone: the ornaments hang into the empty band between the button and the name */
   .hero { grid-template-rows: auto 1fr auto; }
   .hero-hang { position: relative; left: auto; right: auto; height: auto; margin: 14px 0 0; }

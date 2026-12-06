@@ -124,7 +124,7 @@ export function block(b) {
     case 'code':
       return `<pre class="blk code">${b.html}</pre>`;
     case 'profile':
-      return `<div class="blk profile"><figure class="hung"><img src="${b.img}" alt="Kamer Can" /></figure><p>${esc(b.text)}</p></div>`;
+      return `<div class="blk profile"><figure class="hung"><img src="${b.img}" alt="Kamer Can" /></figure>${b.text ? `<p>${esc(b.text)}</p>` : ''}</div>`;
     case 'widget':
       return `<div class="blk" data-widget="${b.name}"></div>`;
     default:
