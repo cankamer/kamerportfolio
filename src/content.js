@@ -66,7 +66,7 @@ export const SECTIONS = [
     kicker: 'Software',
     title: 'I write tools for *my own itch.*',
     lead:
-      'Most of my projects started because something I use every day was missing a feature. I write each one in whichever language fits the job best: Rust, C#, Kotlin, Python, TypeScript.',
+      'Most of my projects started because something I use every day was missing a feature.',
     blocks: [
       {
         type: 'cards',
@@ -221,7 +221,7 @@ export const SECTIONS = [
     kicker: 'Music',
     title: 'Guitar and *code*.',
     lead:
-      'I play guitar and share what I play as short videos on Instagram. I also write the tools I need for making those videos.',
+      'I play guitar and share what I play as short videos. I also write the tools I need for making those videos.',
     blocks: [
       { type: 'h', text: 'Code I wrote for music' },
       {
