@@ -41,7 +41,12 @@ function layFringe(el) {
   el.dataset.w = W;
   const r = rng(Number(el.dataset.seed));
   const out = [];
-  for (let x = 6 + r() * 10; x < W - 6; x += 17 + r() * 13) {
+  // spread evenly from one end of the rail to the other (with a little jitter), so neither end is bare
+  const m = 8;
+  const n = Math.max(2, Math.round((W - 2 * m) / 23) + 1);
+  const step = (W - 2 * m) / (n - 1);
+  for (let i = 0; i < n; i++) {
+    const x = m + i * step + (i && i < n - 1 ? (r() - 0.5) * step * 0.45 : 0);
     const name = STRANDS[Math.floor(r() * STRANDS.length)];
     const [w, h] = px(name, 2);
     // scale each strand a little so neighbours never line up
