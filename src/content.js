@@ -4,14 +4,13 @@
 export const LINKS = {
   github: 'https://github.com/cankamer',
   linkedin: 'https://www.linkedin.com/in/cankamer/',
-  instagram: 'https://www.instagram.com/crusoe.msc/',
-  leetcode: 'https://leetcode.com/u/kamercan0',
   email: 'mailto:kamercan.eng@gmail.com',
   haneko: 'https://www.haneko.co/',
   hanekoLinkedin: 'https://www.linkedin.com/company/haneko/',
   hanekoInstagram: 'https://www.instagram.com/haneko.app/',
   tab2share: 'https://github.com/cankamer/Tab2Share',
   wraith: 'https://github.com/cankamer/Wraith-W75-Profile-Changer',
+  board: 'https://github.com/cankamer/stm32-board',
   docu: 'https://github.com/cankamer/docu-skill',
   goruntu: 'https://github.com/cankamer/goruntu-isleme',
   scratch: 'https://scratch.mit.edu/projects/554880357',
@@ -27,7 +26,7 @@ export const SECTIONS = [
     kicker: 'About',
     title: 'Hey, I’m *Kamer.*',
     lead:
-      'I’m a first-year Computer Engineering student at Yıldız Technical University. I like building things where software meets the physical world or AI.',
+      'I’m a Computer Engineering student at Yıldız Technical University (’30). I like building things where software meets the physical world.',
     blocks: [
       {
         type: 'profile',
@@ -37,22 +36,18 @@ export const SECTIONS = [
         type: 'facts',
         items: [
           ['School', 'YTU · Computer Engineering'],
-          ['Now', 'Co-founder & CTO at Haneko'],
-          ['Communities', 'GDG on Campus YTU · YTU CASMarine'],
-          ['Free time', 'Guitar, making games, design'],
+          ['Now', 'Co-founder at Haneko'],
+          ['Communities', 'YTU CASMarine · GDG on Campus YTU'],
+          ['Free time', 'Guitar, design'],
         ],
       },
       { type: 'h', text: 'Journey' },
       {
         type: 'timeline',
         items: [
-          ['Now', 'Haneko', 'Co-founder and CTO of the startup we started with friends.'],
-          ['2026', '100 StaryUP Hackathon', 'An AI-powered logistics automation prototype in 48 hours.'],
-          ['2022 — 2024', 'Teknofest Artificial Intelligence', 'First team captain, then a member. A project on cancer detection with computer vision.'],
-          ['2021', 'Little Crusoe', 'My first big game, made in Scratch.'],
+          ['Now', 'Haneko', 'Co-founder of the startup we started with friends.'],
         ],
       },
-      { type: 'p', text: 'I volunteered at the Turkish Spinal Cord Paralytics Association.' },
       { type: 'h', text: 'Get in touch' },
       {
         type: 'links',
@@ -60,8 +55,6 @@ export const SECTIONS = [
           ext(LINKS.email, 'kamercan.eng@gmail.com', true),
           ext(LINKS.linkedin, 'LinkedIn'),
           ext(LINKS.github, 'GitHub'),
-          ext(LINKS.instagram, 'Instagram'),
-          ext(LINKS.leetcode, 'LeetCode'),
         ],
       },
     ],
@@ -156,17 +149,11 @@ export const SECTIONS = [
         type: 'stack',
         items: [
           ['TypeScript · React', 'Tab2Share, CrusoeLight, Haneko'],
-          ['Rust (Tauri)', 'Tab2Share, CrusoeLight'],
           ['Python', 'Wraith W75, Rose Mary Studio, CASMarine'],
-          ['C# · WPF', 'DragWheel'],
-          ['Kotlin · Compose', 'Defter'],
           ['Dart · Flutter', 'Beyaz Beton'],
-          ['Node.js · Express', 'Haneko backend'],
-          ['Electron', 'Relax Eye'],
           ['OpenCV', 'CASMarine image processing'],
           ['Unreal Engine 5', 'BlindMaw, The Mask'],
-          ['C++', 'LeetCode solutions, Unreal'],
-          ['Remotion', 'Haneko promo videos'],
+          ['C · C++', 'LeetCode solutions, Unreal (C++)'],
         ],
       },
       { type: 'links', items: [ext(LINKS.github, 'See it on GitHub', true)] },
@@ -179,9 +166,9 @@ export const SECTIONS = [
     kicker: 'Startup',
     title: '*Haneko*',
     lead:
-      'Haneko is the startup I co-founded with friends: a platform that pairs small companies with the finance professionals (SMMM/YMM) who handle their tax, finance and payroll. As co-founder and CTO I build the product.',
+      'Haneko is a platform that pairs small companies with the finance professionals (SMMM/YMM) who handle their tax, finance and payroll.',
     blocks: [
-      { type: 'img', src: '/media/haneko-mark.svg', alt: 'Haneko logo: a cat wearing headphones', caption: 'Haneko’s logo: a cat with headphones.' },
+      { type: 'img', src: '/media/haneko-site.webp', href: LINKS.haneko, alt: 'The first screen of haneko.co: “Connecting companies with financial experts”', caption: 'The first screen of <a href="https://www.haneko.co/" target="_blank" rel="noopener">haneko.co</a> · click to open it' },
       { type: 'h', text: 'What I built' },
       {
         type: 'cards',
@@ -189,7 +176,7 @@ export const SECTIONS = [
           {
             title: 'The web app',
             meta: 'Next.js 16 · React 19',
-            text: 'Three dashboards for three roles (company, finance professional, admin), with access checked in three layers. The interface comes in five languages, and a check before every build keeps them in sync.',
+            text: 'Three dashboards for three roles (company, finance professional, admin), with access checked in three layers.',
           },
           {
             title: 'Backend and database',
@@ -197,19 +184,9 @@ export const SECTIONS = [
             text: 'An Express API over PostgreSQL with row-level security on every table and a main schema of about 3,700 lines. Scheduled jobs run as their own process: refunding stuck credits, retrying invoices, clean-ups and an encrypted nightly backup.',
           },
           {
-            title: 'Regulation search',
-            meta: 'RAG · pgvector',
-            text: 'Answers with sources from 121 Turkish tax-law articles. The question is expanded, searched by meaning and by Turkish full text, the two result lists are merged, and an LLM picks the best five. Any stage can fail without taking the rest down.',
-          },
-          {
             title: 'Health score and profit projection',
             meta: 'Node.js',
             text: 'A score built from a company’s financial history, compliance deadlines and roadmap progress. The issues it finds can become a roadmap task or an alert for the finance professional.',
-          },
-          {
-            title: 'Payments, invoices and payroll',
-            meta: 'iyzico · GIB e-Archive',
-            text: 'Credit and subscription payments over iyzico, e-Archive invoices to GIB, and payroll kept per period: gross, net, bonus, meal and benefits.',
           },
           {
             title: 'Analytics and onboarding',
@@ -223,7 +200,6 @@ export const SECTIONS = [
           },
         ],
       },
-      { type: 'widget', name: 'health' },
       {
         type: 'p',
         text: 'One rule runs through all of it: AI serves the <strong>finance professional</strong>, not the company. It speeds up their work and puts easily missed risks in front of them; a suggestion only reaches the company after the professional approves it.',
@@ -247,11 +223,6 @@ export const SECTIONS = [
     lead:
       'I play guitar and share what I play as short videos on Instagram. I also write the tools I need for making those videos.',
     blocks: [
-      { type: 'h', text: 'Instagram' },
-      {
-        type: 'p',
-        text: `My account is <a href="${LINKS.instagram}" target="_blank" rel="noopener"><strong>@crusoe.msc</strong></a>. I post the pieces I play and my guitar videos there.`,
-      },
       { type: 'h', text: 'Code I wrote for music' },
       {
         type: 'p',
@@ -271,7 +242,7 @@ export const SECTIONS = [
       },
       {
         type: 'links',
-        items: [ext(LINKS.instagram, '@crusoe.msc', true), ext(LINKS.tab2share, 'Tab2Share')],
+        items: [ext(LINKS.tab2share, 'Tab2Share', true)],
       },
     ],
   },
@@ -282,11 +253,10 @@ export const SECTIONS = [
     kicker: 'Underwater',
     title: 'CASMarine',
     lead:
-      'CASMarine, under IEEE CAS at YTU, is a team building an uncrewed underwater vehicle (ROV). I’m on the communications side, working with UART, UDP and TCP.',
+      'CASMarine, under IEEE CAS at YTU, is a team building an uncrewed underwater vehicle (ROV). I’m on the communications side.',
     blocks: [
       { type: 'h', text: 'Core team period' },
       { type: 'sub', text: 'High-level software' },
-      { type: 'titles', items: ['Underwater image enhancement', 'Fish detection', 'Text counting', 'Buoy and line tracking', 'Simulation'] },
       {
         type: 'p',
         text: 'Underwater is a hard environment for image processing: light fades quickly with depth, red disappears first, and turbidity eats contrast. Before the vehicle’s camera can see anything useful, the image has to be cleaned up.',
@@ -300,6 +270,16 @@ export const SECTIONS = [
         type: 'p',
         text: 'I was also in the electronics unit, where I designed this board in Altium Designer. It’s built around an STM32F303RCT6 microcontroller (LQFP-64) and powered from a mini-USB port through an AMS1117-3.3 regulator. It has an 8 MHz crystal, eight 1 mm JST SH 8-pin connectors, a UART5 port, SWD programming pins, status LEDs and tactile buttons.',
       },
+      {
+        type: 'gallery',
+        items: [
+          ['/media/board/schematic-mcu.webp', 'Schematic · the STM32F303RCT6, its decoupling, crystal, LEDs and buttons'],
+          ['/media/board/schematic-power.webp', 'Schematic · mini-USB in, AMS1117-3.3 regulator'],
+          ['/media/board/schematic-connectors.webp', 'Schematic · eight JST SH 8-pin connectors'],
+          ['/media/board/pcb-composite.webp', 'PCB · the layout, all layers'],
+        ],
+      },
+      { type: 'links', items: [ext(LINKS.board, 'Design files on GitHub', true)] },
     ],
   },
 

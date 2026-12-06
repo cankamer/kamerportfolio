@@ -84,8 +84,6 @@ export function block(b) {
       return `<div class="blk stats">${b.items.map(([v, k]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>`;
     case 'sub':
       return `<h4 class="blk blk-sub">${esc(b.text)}</h4>`;
-    case 'titles':
-      return `<ul class="blk titles">${b.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
     case 'tags':
       return `<ul class="blk tags">${b.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
     case 'timeline':
@@ -112,6 +110,11 @@ export function block(b) {
     case 'stack':
       return `<div class="blk stack">${b.items.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>`;
     case 'img':
+      // with href the picture is a link (opens that site) instead of opening large
+      if (b.href)
+        return `<figure class="blk figure hung figure-link"><a ${linkAttrs(b.href)}><img src="${b.src}" alt="${esc(b.alt)}" loading="lazy" /></a>${
+          b.caption ? `<figcaption>${b.caption}</figcaption>` : ''
+        }</figure>`;
       return `<figure class="blk figure hung" tabindex="0" role="button" data-zoom="${b.src}" data-caption="${esc(b.caption || '')}"><img src="${b.src}" alt="${esc(b.alt)}" loading="lazy" />${
         b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''
       }</figure>`;

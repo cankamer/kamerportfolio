@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import { RunnerGame } from './runner.js';
-import { COATS, COLORS, PixelBuffer, PixelCatDirector, SCENE_HEIGHT, SCENE_WIDTH, SIT, clamp01, drawAlert, drawCat, drawHearts, drawShadow, drawZzz } from './pixelcat/engine.js';
+import { COATS, COLORS, PixelBuffer, PixelCatDirector, SCENE_HEIGHT, SCENE_WIDTH, SIT, clamp01, drawAlert, drawCat, drawHearts, drawShadow, drawZzz, ellipse, hex, paint, polygon, union } from './pixelcat/engine.js';
 import { NAV_CAT_SCENES, drawBookkeepingStage, renderNavCatScene } from './pixelcat/navScenes.js';
 import { WALK_CROP, WALK_FRAMES, walkFrame } from './pixelcat/walk.js';
 
@@ -129,6 +129,137 @@ export function catHeroWidget() {
   };
   raf = requestAnimationFrame(loop);
   return { el, destroy: () => (cancelAnimationFrame(raf), seen.disconnect()) };
+}
+
+// The calico cat that sits on the Haneko section's hanging bell and swings with it. It sits and looks
+// around (blinks, ears, tail) and now and then grooms; it never sleeps. A hard swing flattens its
+// ears; a click gives hearts. Drawn by Haneko's own engine at a whole-number scale; the director's awake
+// loop is held to sitting and grooming (its other segments bring a yarn ball and a bowl).
+// One pixel scene in Haneko's style, drawn by its own engine: a brass bell hanging on the section's
+// thread, the calico cat sitting on its crown (paws on the crown's top edge), and a yarn ball as the
+// clapper. The thread comes down behind the cat to the crown.
+const BELL_W = 88;
+const BELL_H = 128;
+const BELL_X = 41; // the cat's paws centre (SIT pose) = the bell's axis = the thread
+const CROWN_Y = 51; // first row under the paws (PAW_Y 48.5, feet end on row 50)
+const YARN_R = 4.6; // the engine's yarn radius
+const BRASS = { light: hex('#f1d28a'), base: hex('#d2a24c'), shade: hex('#a6762f'), deep: hex('#7d5521') };
+// half-width of the bell along its height (scene rows), for the shading bands
+const BELL_PROFILE = [[51, 6], [55, 7], [62, 10], [72, 11], [80, 14], [86, 19], [90, 22.5]];
+const halfWidth = (y) => {
+  for (let i = 1; i < BELL_PROFILE.length; i++) {
+    const [y1, w1] = BELL_PROFILE[i];
+    const [y0, w0] = BELL_PROFILE[i - 1];
+    if (y <= y1) return w0 + ((w1 - w0) * (y - y0)) / (y1 - y0);
+  }
+  return 22.5;
+};
+const BELL_SHAPE = union(
+  ellipse(BELL_X, CROWN_Y + 3.5, 6.5, 3.6),
+  polygon([[BELL_X - 7, CROWN_Y + 4], [BELL_X + 7, CROWN_Y + 4], [BELL_X + 10, 62], [BELL_X + 11, 72], [BELL_X + 14, 80], [BELL_X + 19, 86], [BELL_X + 22, 89], [BELL_X - 22, 89], [BELL_X - 19, 86], [BELL_X - 14, 80], [BELL_X - 11, 72], [BELL_X - 10, 62]]),
+  ellipse(BELL_X, 89.5, 23, 3),
+);
+
+function drawBell(buffer) {
+  // light from the upper left: a highlight band left of the axis, shade and a deep edge on the right
+  paint(buffer, BELL_SHAPE, (x, y, edgeDepth) => {
+    const u = (x + 0.5 - BELL_X) / halfWidth(y + 0.5);
+    if (y >= 88) return edgeDepth === 0 ? BRASS.deep : y === 88 ? BRASS.light : u > 0.45 ? BRASS.shade : BRASS.base;
+    if (u > 0.72) return BRASS.deep;
+    if (u > 0.3) return BRASS.shade;
+    if (u > -0.72 && u < -0.38) return BRASS.light;
+    return BRASS.base;
+  });
+}
+
+// the clapper: a short yarn thread from under the rim to a ball shaded like the engine's rolling yarn
+// (two families of curved strands turning with `roll`), with a loose end that curls and sways
+function drawYarnClapper(buffer, t) {
+  const dx = Math.round(Math.sin(t * 1.3) * 1);
+  const cx = BELL_X + dx;
+  const cy = 101;
+  for (let y = 92; y < cy - YARN_R; y++) buffer.set(Math.round(BELL_X + (dx * (y - 92)) / (cy - 92) - 0.5), y, COLORS.yarnShade);
+  const roll = t * 0.9;
+  paint(buffer, ellipse(cx, cy, YARN_R, YARN_R), (x, y, edgeDepth) => {
+    const u = x + 0.5 - cx;
+    const v = y + 0.5 - cy;
+    const along = u * Math.cos(roll) + v * Math.sin(roll);
+    const across = -u * Math.sin(roll) + v * Math.cos(roll);
+    const family = across > 0.3 * along ? along + across * across * 0.18 : across - along * along * 0.18;
+    const isStrandLine = ((family % 2.4) + 2.4) % 2.4 < 0.8;
+    if (edgeDepth === 0 || u + v > 4.4) return isStrandLine ? COLORS.yarnShade : COLORS.yarn;
+    if (u + v < -3.2 && !isStrandLine) return COLORS.yarnLight;
+    return isStrandLine ? COLORS.yarnShade : COLORS.yarn;
+  });
+  const sway = Math.sin(t * 1.6) * 1.2;
+  for (let i = 0; i < 12; i++) {
+    const k = i / 11;
+    buffer.set(Math.round(cx + 3 + Math.sin(k * 2.6) * 2.2 + sway * k), Math.round(cy + 4 + i), COLORS.yarnShade);
+  }
+}
+
+export function mountBellCat(pendant) {
+  pendant.classList.add('has-bell-cat');
+  // the pendant box is the scene below the thread (pendant() set it inline for the bell image)
+  pendant.style.setProperty('--ow', '164px');
+  pendant.style.setProperty('--oh', '156px');
+  const canvas = document.createElement('canvas');
+  canvas.width = BELL_W;
+  canvas.height = BELL_H;
+  canvas.className = 'bell-cat';
+  canvas.setAttribute('aria-hidden', 'true');
+  pendant.append(canvas);
+  const ctx = canvas.getContext('2d');
+  const buffer = new PixelBuffer(BELL_W, BELL_H);
+  const image = ctx.createImageData(BELL_W, BELL_H);
+  const flush = () => (image.data.set(buffer.data), ctx.putImageData(image, 0, 0));
+  const scene = (frame, t, extra) => {
+    buffer.clear();
+    drawBell(buffer);
+    drawYarnClapper(buffer, t);
+    drawCat(buffer, frame);
+    if (extra) extra();
+    flush();
+  };
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return scene({ ...SIT, coat: COATS.calico }, 0);
+
+  const now = () => performance.now() / 1000;
+  // always awake (it never lies down to sleep)
+  const director = new PixelCatDirector('awake', now());
+  let idles = 0;
+  let petAt = null;
+  canvas.addEventListener('click', () => (petAt = now()));
+
+  const draw = (t) => {
+    let frame = { ...director.frameAt(t), coat: COATS.calico };
+    // keep the awake loop on sitting (0) and grooming (5): every fourth break is a groom
+    const i = director.loopIndex % 6;
+    if (i !== 0 && i !== 5) director.loopIndex = ++idles % 4 === 0 ? 5 : 0;
+    // a hard swing: ears back, eyes towards the way it is swinging
+    const swing = parseFloat((pendant.style.transform.match(/-?[\d.]+/) || [0])[0]) || 0;
+    if (Math.abs(swing) > 2.5) frame = { ...frame, earPerk: 0.35, pupilDX: swing > 0 ? -1 : 1 };
+    let pet = petAt === null ? null : (t - petAt) / 1.8;
+    if (pet !== null && pet >= 1) pet = petAt = null;
+    if (pet !== null) frame = { ...frame, eyes: 'happy', mouth: 'smile' };
+    scene(frame, t, () => pet !== null && drawHearts(buffer, frame, clamp01(pet)));
+  };
+
+  let raf = 0;
+  let lastTick = -1;
+  let on = false;
+  const loop = (ms) => {
+    raf = requestAnimationFrame(loop);
+    const tick = Math.floor((ms / 1000) * CAT_FPS);
+    if (tick === lastTick) return;
+    lastTick = tick;
+    draw(now());
+  };
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !on) (on = true), (raf = requestAnimationFrame(loop));
+    else if (!e.isIntersecting && on) (on = false), cancelAnimationFrame(raf);
+  }).observe(pendant);
+  draw(now());
 }
 
 // Haneko's AI-chat backdrop (ai-chat-cat-backdrop.tsx): the engine's walking cat, each pixel printed as a
@@ -379,7 +510,6 @@ export function enhanceWidget() {
       <div class="histos"><div><small>Histogram · raw</small><canvas class="hb"></canvas></div><div><small>Histogram · enhanced</small><canvas class="ha"></canvas></div></div>
       <div class="widget-bar">
         <div class="chips"><button class="chip on" data-mode="stretch">Contrast stretch</button><button class="chip" data-mode="eq">Histogram equalisation</button></div>
-        <span class="widget-note">The underwater photo from my assignment, processed live in the browser</span>
       </div>
     </div>`);
   const wrap = el.querySelector('.enhance');
@@ -488,113 +618,6 @@ export function runnerWidget() {
   };
 }
 
-/* ───────────────────────── Haneko health score ───────────────────────── */
-
-// A port of Haneko's own HealthScoreCard (webapp/src/components/health-score-card.tsx, light theme):
-// a 270° arc that fills to the score with a gradient in the band's colour and a ringed dot at its
-// tip, an odometer number whose digits roll (a higher digit only turns at the very end of the lower
-// one's turn, like a real counter), the band label, "Why not 100?" with the issues by severity, and
-// the list that opens below. Labels are Haneko's English UI text; the score and issues are samples.
-const HK = { success: '#10b981', warning: '#f59e0b', error: '#ef4444' };
-const ARC = [-135, 135];
-const G = { size: 92, stroke: 8 };
-G.r = (G.size - G.stroke) / 2 - 1;
-const polar = (a) => {
-  const rad = ((a - 90) * Math.PI) / 180;
-  return { x: G.size / 2 + G.r * Math.cos(rad), y: G.size / 2 + G.r * Math.sin(rad) };
-};
-const arcD = (() => {
-  const s = polar(ARC[0]);
-  const e = polar(ARC[1]);
-  return `M ${s.x} ${s.y} A ${G.r} ${G.r} 0 1 1 ${e.x} ${e.y}`;
-})();
-const HEALTH = {
-  score: 72,
-  issues: [
-    ['yuksek', 'A tax filing is due in 3 days'],
-    ['orta', 'Cash covers less than 3 months of expenses'],
-    ['dusuk', 'Two invoices have been unpaid for over 30 days'],
-  ],
-};
-const SEV = { kritik: ['Critical', 'error'], yuksek: ['High', 'error'], orta: ['Medium', 'warning'], dusuk: ['Low', 'success'] };
-const DIGIT_H = 28;
-
-export function healthWidget() {
-  const score = HEALTH.score;
-  const band = score >= 80 ? ['Good', HK.success] : score >= 50 ? ['Fair', HK.warning] : ['At risk', HK.error];
-  const places = Array.from({ length: String(score).length }, (_, i) => 10 ** (String(score).length - 1 - i));
-  const counts = Object.keys(SEV)
-    .map((k) => [k, HEALTH.issues.filter(([s]) => s === k).length])
-    .filter(([, n]) => n);
-  const badge = (k) => `<span class="hk-badge" style="--tone:${HK[SEV[k][1]]}">${SEV[k][0]}</span>`;
-  const el = h(`
-    <div class="widget hk-wrap">
-      <div class="hk-card" style="--band:${band[1]}">
-        <div class="hk-row">
-          <div class="hk-gauge">
-            <svg width="${G.size}" height="${G.size}" viewBox="0 0 ${G.size} ${G.size}" aria-hidden="true">
-              <defs><linearGradient id="hk-grad" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stop-color="${band[1]}" stop-opacity="0.45" /><stop offset="100%" stop-color="${band[1]}" />
-              </linearGradient></defs>
-              <path d="${arcD}" fill="none" stroke="rgb(204 203 206 / 0.5)" stroke-width="${G.stroke}" stroke-linecap="round" />
-              <path class="hk-fill" d="${arcD}" fill="none" stroke="url(#hk-grad)" stroke-width="${G.stroke}" stroke-linecap="round" />
-              <circle class="hk-tip" r="4.5" fill="#fefeff" stroke="${band[1]}" stroke-width="3" />
-            </svg>
-            <div class="hk-num" role="img" aria-label="Health score ${score} out of 100">
-              <span class="hk-digits">${places.map(() => `<span class="hk-digit"><span>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d) => `<i>${d}</i>`).join('')}</span></span>`).join('')}</span>
-              <span class="hk-of">/ 100</span>
-            </div>
-          </div>
-          <div class="hk-mid">
-            <div class="hk-head">
-              <h4>Health Score</h4>
-              <span class="hk-band">${band[0]}</span>
-            </div>
-            <div class="hk-why">
-              <button type="button" class="hk-btn" aria-expanded="false">Why not 100?
-                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
-              <div class="hk-counts">${counts.map(([k, n]) => `<span>${badge(k)}<b>${n}</b></span>`).join('')}</div>
-            </div>
-          </div>
-        </div>
-        <div class="hk-list"><ul>${HEALTH.issues.map(([k, t]) => `<li>${badge(k)}<span>${t}</span></li>`).join('')}</ul></div>
-      </div>
-      <div class="widget-bar"><span class="widget-note">Haneko’s health score card · sample data</span></div>
-    </div>`);
-
-  const fill = el.querySelector('.hk-fill');
-  const tip = el.querySelector('.hk-tip');
-  const strips = [...el.querySelectorAll('.hk-digit > span')];
-  const len = fill.getTotalLength();
-  fill.style.strokeDasharray = `${len} ${len + 1}`;
-  const set = (v) => {
-    fill.style.strokeDashoffset = `${len * (1 - v / 100)}`;
-    const p = polar(ARC[0] + (ARC[1] - ARC[0]) * (v / 100));
-    tip.setAttribute('cx', p.x);
-    tip.setAttribute('cy', p.y);
-    strips.forEach((s, i) => {
-      const scaled = v / places[i];
-      const whole = Math.floor(scaled);
-      s.style.transform = `translateY(${-((whole % 10) + (scaled - whole) ** 10) * DIGIT_H}px)`;
-    });
-  };
-  set(0);
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const state = { v: 0 };
-  const tl = gsap.timeline({ delay: 0.5 });
-  tl.to(state, { v: score, duration: 1.4, ease: 'expo.out', onUpdate: () => set(state.v) });
-  tl.add(() => el.querySelector('.hk-card').classList.add('in'), 0.55);
-  if (still) tl.progress(1);
-
-  const btn = el.querySelector('.hk-btn');
-  btn.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') !== 'true';
-    btn.setAttribute('aria-expanded', String(open));
-    el.querySelector('.hk-card').classList.toggle('open', open);
-  });
-  return { el, destroy: () => tl.kill() };
-}
-
 /* ───────────────────────── Logo draw ───────────────────────── */
 
 export function logoWidget() {
@@ -613,7 +636,6 @@ export function logoWidget() {
 export const WIDGETS = {
   enhance: enhanceWidget,
   runner: runnerWidget,
-  health: healthWidget,
   logo: logoWidget,
   cats: catsWidget,
   catHero: catHeroWidget,

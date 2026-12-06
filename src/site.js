@@ -1,7 +1,7 @@
 import './site.css';
 import { SECTIONS, LINKS } from './content.js';
 import { block, emTitle, esc, driftGallery } from './blocks.js';
-import { WIDGETS } from './widgets.js';
+import { WIDGETS, mountBellCat } from './widgets.js';
 import HANG_SIZES from './hang-sizes.json';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -80,8 +80,6 @@ sectionsEl.innerHTML = SECTIONS.map((s, i) => {
 const CONTACT = [
   ['GitHub', LINKS.github],
   ['LinkedIn', LINKS.linkedin],
-  ['Instagram', LINKS.instagram],
-  ['LeetCode', LINKS.leetcode],
   ['Email', LINKS.email],
 ];
 $('#tags').innerHTML = CONTACT.map(
@@ -113,6 +111,9 @@ $('#hero-hang').innerHTML = HERO_HANG.map(([id, x, t, xm, tm]) => {
 
 const fringes = $$('.fringe');
 fringes.forEach(layFringe);
+// Haneko's calico cat sits on the Haneko section's hanging bell
+const hanekoBell = $('#haneko .pendant');
+if (hanekoBell) mountBellCat(hanekoBell);
 let resizeT = 0;
 addEventListener('resize', () => {
   clearTimeout(resizeT);
