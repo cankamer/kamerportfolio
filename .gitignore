@@ -3,5 +3,3 @@ dist/
 .vercel/
 .DS_Store
 *.log
-# Blender output before it is converted to WebP (tools/blender/hang-webp.mjs)
-public/media/hang/*.png

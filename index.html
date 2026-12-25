@@ -1,94 +1,191 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Kamer Can</title>
-    <meta name="description" content="Kamer Can: computer engineering student at YTU, co-founder of Haneko. Software, guitar, design, games and the CASMarine underwater vehicle." />
-    <meta name="theme-color" content="#848B74" />
-    <meta property="og:title" content="Kamer Can" />
-    <meta property="og:description" content="Software, music, design, games, a startup and an underwater vehicle." />
-    <meta property="og:image" content="/media/og.jpg" />
-    <link rel="icon" href="/favicon.svg" />
-  </head>
-  <body>
-    <a class="skip" href="#about">Skip to content</a>
-    <!-- Kamer's own logo gradient (kamer-logo-mark-light.svg) -->
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <defs>
-        <linearGradient id="kmetal" gradientUnits="userSpaceOnUse" x1="10" y1="6" x2="54" y2="58">
-          <stop offset="0" stop-color="#9a9fa8" />
-          <stop offset="0.45" stop-color="#5a5e67" />
-          <stop offset="1" stop-color="#2a2c31" />
-        </linearGradient>
-        <filter id="kshadow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" />
-          <feOffset dy="1.6" result="blur" />
-          <feFlood flood-color="#000000" flood-opacity="0.35" />
-          <feComposite in2="blur" operator="in" />
-          <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-        <filter id="scribble" x="-5%" y="-20%" width="110%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="6" />
-        </filter>
-      </defs>
-    </svg>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title data-t="meta.title"></title>
+  <meta name="description" data-c="meta.desc" content="" />
+  <meta name="theme-color" content="#e4e8e7" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kamer Can" />
+  <meta property="og:description" data-c="meta.desc" content="" />
+  <meta property="og:url" content="https://www.cankamer.com/" />
+  <meta property="og:image" content="https://www.cankamer.com/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://www.cankamer.com/" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#work" data-t="skip"></a>
+  <canvas id="loom" aria-hidden="true"></canvas>
 
-    <header class="bar" id="bar">
-      <a class="brand" href="#hero" aria-label="Kamer Can, back to the top">
-        <svg class="mark" viewBox="13 5 38 53" aria-hidden="true">
-          <circle cx="32" cy="42" r="12.5" fill="none" stroke="url(#kmetal)" stroke-width="3.4" />
-          <path d="M19.39 40.38 L32 9 L44.61 40.38" fill="none" stroke="url(#kmetal)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <span>Kamer Can</span>
-      </a>
-      <nav class="nav" id="nav" aria-label="Sections"></nav>
-      <button class="nav-menu" id="btn-menu" aria-expanded="false" aria-controls="menu">Sections</button>
-    </header>
-
-    <nav id="menu" aria-label="Sections" hidden>
-      <ol id="menu-list"></ol>
+  <header class="top">
+    <a class="mark" href="#top" aria-label="Kamer Can">
+      <svg viewBox="15 5 34 53" aria-hidden="true"><circle cx="32" cy="42" r="12.5" /><path d="M19.39 40.38 32 9 44.61 40.38" /></svg>
+    </a>
+    <nav>
+      <a href="#about" data-t="nav.about"></a>
+      <a href="#haneko">Haneko</a>
+      <a href="#casmarine">CASMarine</a>
+      <a href="#projects" data-t="nav.projects"></a>
+      <a href="#contact" data-t="nav.contact"></a>
     </nav>
+  </header>
 
-    <main>
-      <section id="hero" class="hero">
-        <div class="ld-top">
-          <div class="ld-text">
-            <p class="ld-blurb"><em>Hey, I’m Kamer.</em> I study computer engineering; I write code, play guitar, make design and games. It’s all down here.</p>
-          </div>
-          <div class="ld-right">
-            <svg class="ld-arrow" viewBox="0 0 800 200" fill="none" aria-hidden="true">
-              <path class="ld-arrow-line" d="M10 22 C 60 50, 110 66, 150 70 C 175 72, 178 50, 160 48 C 140 46, 138 70, 152 92 C 180 130, 300 150, 450 160 C 600 168, 700 160, 770 118" />
-              <g class="ld-arrow-tip">
-                <path class="ld-arrow-head" d="M728 112 L772 114" />
-                <path class="ld-arrow-head" d="M772 114 L790 148" />
-              </g>
-              <circle class="ld-pen" r="6" cx="10" cy="22" />
-            </svg>
-            <button class="hero-enter"><span>get to know me</span></button>
+  <main id="top">
+    <section class="hero" id="hero">
+      <div class="hero-text">
+        <h1><b data-t="hero.name"></b> <span data-t="hero.role"></span></h1>
+        <p class="hero-line" data-t="hero.line"></p>
+      </div>
+      <div class="hero-word" data-a="word"></div>
+      <div class="hero-facts">
+        <dl>
+          <div><dt data-t="hero.f1.k"></dt><dd data-t="hero.f1.v"></dd></div>
+          <div><dt data-t="hero.f2.k"></dt><dd data-t="hero.f2.v"></dd></div>
+          <div><dt data-t="hero.f3.k"></dt><dd data-t="hero.f3.v"></dd></div>
+        </dl>
+        <p class="hero-links">
+          <a class="btn" href="./cv/Kamer-Can-CV-en.pdf" data-cv target="_blank" rel="noopener" data-t="hero.cv"></a>
+          <a class="btn line" href="mailto:kamercan.eng@gmail.com" data-t="hero.mail"></a>
+        </p>
+      </div>
+    </section>
+
+    <section class="pinout" id="work">
+      <h2 data-t="pin.title"></h2>
+      <ul class="pins">
+        <li><a class="pin" href="#about" data-wires="8"><b class="n" data-t="8.t"></b><span class="w" data-t="pin.8"></span></a><i data-a="row8"></i></li>
+        <li><a class="pin" href="#haneko" data-wires="7"><b class="n">Haneko</b><span class="w" data-t="pin.7"></span><span class="b">Next.js, Express, PostgreSQL</span></a><i data-a="row7"></i></li>
+        <li><a class="pin" href="#casmarine" data-wires="6 5"><b class="n">CASMarine</b><span class="w" data-t="pin.6"></span><span class="b">Python, UDP, OpenCV, Altium Designer</span></a><i data-a="row6"></i></li>
+        <li><a class="pin" href="#projects" data-wires="4 3 2 1"><b class="n" data-t="p.t"></b><span class="w" data-t="pin.4"></span><span class="b">Rust, React, Flutter, C#</span></a><i data-a="row4"></i></li>
+      </ul>
+    </section>
+
+    <!-- 8 · me -->
+    <section class="band" id="about">
+      <h2 data-t="8.t"></h2>
+      <div class="me" data-a="me">
+        <img class="me-photo" src="./media/kamer.webp" width="410" height="513" loading="lazy" decoding="async" data-alt="8.alt.photo" alt="" />
+        <div class="me-text">
+          <p data-t="8.lead"></p>
+          <p data-t="8.now"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · haneko -->
+    <section class="band" id="haneko">
+      <div class="head one">
+        <h2 data-t="7.t"></h2>
+        <p class="say" data-t="7.lead"></p>
+      </div>
+      <div class="sides">
+        <div class="side"><h3 data-t="7.co"></h3><i data-a="side1"></i><p data-t="7.co.d"></p></div>
+        <img class="site" src="./media/haneko-site.webp" data-tr-src="./media/haneko-site-tr.webp" width="1800" height="1125" loading="lazy" decoding="async" data-alt="7.alt" alt="" />
+        <div class="side"><h3 data-t="7.pro"></h3><i data-a="side2"></i><p data-t="7.pro.d"></p></div>
+      </div>
+      <div class="role" data-a="spec7">
+        <h3 data-t="7.role"></h3>
+        <div><p data-t="7.role.d"></p><p class="tech">Next.js, React, Express, PostgreSQL</p></div>
+        <a class="btn" href="https://www.haneko.co/" target="_blank" rel="noopener" data-t="7.link"></a>
+      </div>
+    </section>
+
+    <!-- 6 · casmarine -->
+    <section class="band" id="casmarine">
+      <div class="head">
+        <h2 data-t="6.t"></h2>
+        <p class="lead" data-t="6.lead"></p>
+      </div>
+      <div class="stage sea" id="sea" data-a="sea">
+        <canvas class="sea-view" aria-hidden="true"></canvas>
+        <div class="rov" role="img" data-label="6.alt" aria-label=""></div>
+        <small class="sea-credit" data-t="6.credit"></small>
+      </div>
+      <div class="floor">
+      <div class="spec" data-a="spec6">
+        <div class="with"><h3 data-t="s.with"></h3><p>Python, UDP, OpenCV, NumPy, Jetson Nano</p><a class="btn line" href="https://github.com/cankamer/goruntu-isleme" target="_blank" rel="noopener" data-t="s.git"></a></div>
+      </div>
+
+      <!-- 5 · the board made for the vehicle -->
+      <div class="sub" id="stm32">
+        <div class="sub-head">
+          <h3 data-t="5.t"></h3>
+          <p data-t="5.lead"></p>
+        </div>
+        <div class="stage board" id="board">
+          <div class="pcb-room" data-a="pcb"><div class="pcb"></div><div class="tags" aria-hidden="true"></div></div>
+          <div class="board-side">
+            <label class="lift"><span data-t="5.lift"></span><input type="range" min="0" max="100" value="0" id="lift" /><small aria-hidden="true"><span data-t="5.closed"></span><span data-t="5.open"></span></small></label>
+            <p class="conns-h" data-t="5.pick"></p>
+            <ul class="conns" id="conns"></ul>
           </div>
         </div>
-        <div class="hero-hang" id="hero-hang" aria-hidden="true"></div>
-        <h1 class="ld-word" aria-label="Kamer"><span>K</span><span>a</span><span>m</span><span>e</span><span>r</span></h1>
-      </section>
-
-      <div id="sections"></div>
-
-      <footer class="foot" id="contact">
-        <div class="foot-head">
-          <h2 class="sec-title">Find <em>me</em> here.</h2>
+        <div class="spec" data-a="spec5">
+          <div><h4 data-t="5.1.t"></h4><p data-t="5.1.d"></p></div>
+          <div><h4 data-t="5.2.t"></h4><p data-t="5.2.d"></p></div>
+          <div><h4 data-t="5.3.t"></h4><p data-t="5.3.d"></p></div>
+          <div class="with"><h4 data-t="s.with"></h4><p>Altium Designer, STM32F303RCT6</p><a class="btn line" href="https://github.com/cankamer/stm32-board" target="_blank" rel="noopener" data-t="s.git"></a></div>
         </div>
-        <div class="tags-rail"><span class="rail-rod"></span><div class="tags-row" id="tags"></div></div>
-        <p class="foot-copy">© 2026 Kamer Can</p>
-      </footer>
-    </main>
+      </div>
+      </div>
+    </section>
 
-    <div id="lightbox" hidden>
-      <figure><img alt="" /><figcaption></figcaption></figure>
-      <button class="lb-close" aria-label="Close"><span></span><span></span></button>
-    </div>
+    <!-- 4 to 1 · personal projects -->
+    <section class="band" id="projects">
+      <div class="head">
+        <h2 data-t="p.t"></h2>
+        <p class="lead" data-t="p.lead"></p>
+      </div>
+      <ul class="works">
+        <li>
+          <i data-a="p4"></i>
+          <h3>CrusoeLight</h3>
+          <p data-t="p.4.d"></p>
+          <p class="tech">Rust, Tauri, React</p>
+        </li>
+        <li>
+          <i data-a="p3"></i>
+          <h3>Beyaz Beton</h3>
+          <p data-t="p.3.d"></p>
+          <p class="tech">Flutter, Dart</p>
+        </li>
+        <li>
+          <i data-a="p2"></i>
+          <h3>Tab2Share</h3>
+          <p data-t="p.2.d"></p>
+          <p class="tech">Rust, Tauri, React <a href="https://github.com/cankamer/Tab2Share" target="_blank" rel="noopener" data-t="s.git"></a></p>
+        </li>
+        <li>
+          <i data-a="p1"></i>
+          <h3>DragWheel</h3>
+          <p data-t="p.1.d"></p>
+          <p class="tech">C#, WPF</p>
+        </li>
+      </ul>
+    </section>
 
-    <script type="module" src="/src/site.js"></script>
-  </body>
+    <section class="contact" id="contact">
+      <div class="contact-text">
+        <h2 data-t="c.t"></h2>
+        <p data-t="c.lead"></p>
+        <a class="mail" href="mailto:kamercan.eng@gmail.com">kamercan.eng@gmail.com</a>
+        <p class="contact-links">
+          <a href="https://www.linkedin.com/in/cankamer/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/cankamer" target="_blank" rel="noopener">GitHub</a>
+          <a href="./cv/Kamer-Can-CV-en.pdf" data-cv target="_blank" rel="noopener" data-t="c.cv"></a>
+        </p>
+      </div>
+      <div class="dock" id="dock" data-a="dock">
+        <button type="button" class="plug" id="plug" data-label="c.plug" aria-label=""></button>
+        <div class="socket" id="socket" aria-hidden="true"></div>
+        <p class="dock-msg" id="dock-msg" aria-live="polite" data-t="c.hint"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><p data-t="c.foot"></p></footer>
+</body>
 </html>

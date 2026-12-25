@@ -1,14 +1,14 @@
-# Kamer Can — portfolio
+# Kamer Can, portfolio
 
-A single scrolling page about my work: software, Haneko, guitar, the underwater vehicle, games,
-design and electronics. The look is bohemian and "pendulous": bead fringes between sections and
-ornaments, tags and the hero button that hang on threads and swing when the scroll speed changes.
+The source of [cankamer.com](https://www.cankamer.com/): a single page about my work on Haneko, CASMarine
+and my own projects. An eight-wire ribbon cable writes "kamer" at the top; each wire then leads to its own section.
 
-Plain HTML, CSS and JavaScript built with [Vite](https://vite.dev). No framework.
+Plain HTML, CSS and JavaScript built with [Vite](https://vite.dev). The cable is drawn with WebGL2, without a library.
+The page is in Turkish on devices set to Turkish and in English on all others.
 
 ```bash
 npm install
-npm run dev      # http://localhost:5180
+npm run dev      # http://localhost:5190
 npm run build    # static site in dist/
 ```
 
@@ -16,13 +16,12 @@ npm run build    # static site in dist/
 
 | Path | What |
 |---|---|
-| `index.html` | Hero, header, contact footer, lightbox |
-| `src/content.js` | All page content: sections and their blocks |
-| `src/site.js` | Renders the sections, menu, lightbox and the pendulum physics |
-| `src/blocks.js` | HTML for each content block (cards, galleries, links, project cards) |
-| `src/widgets.js` | Interactive pieces: Haneko health score, underwater image enhancement, runner game, logo, Haneko pixel cats |
-| `src/pixelcat/` | Haneko's pixel-cat engine, ported from the Haneko web app |
-| `public/media/` | Photos and in-app screenshots (`projects/`), hanging pieces (`hang/`) |
-| `tools/blender/` | `hangings.py` renders the beads, ornaments and tag in Blender; `hang-webp.mjs` turns them into WebP and writes `src/hang-sizes.json` |
+| `index.html` | The page and its sections |
+| `src/content.js` | All text, in English and Turkish |
+| `src/plan.js` | The route of every wire on the page |
+| `src/wire/` | Draws the wires |
+| `src/stages/` | The interactive parts: underwater scene, circuit board, plug |
+| `src/cv.js`, `tools/cv.mjs` | CV text and the script that prints it to PDF |
+| `public/` | Pictures, board drawings and the CV files |
 
-Deployed on Vercel (`vercel.json`).
+Vercel publishes the `main` branch (`vercel.json`).
