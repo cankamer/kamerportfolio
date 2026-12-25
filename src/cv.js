@@ -25,11 +25,6 @@ const DATA = {
         { name: 'Tab2Share', tech: 'Rust, Tauri, React, TypeScript', link: LINKS.tab2share, text: 'Gitaristler için tab ve akor düzenleyici. Tabları videolar için şeffaf görsel olarak dışa aktarıyor.' },
         { name: 'DragWheel', tech: 'C#, WPF', text: 'Görsel, video, ses, PDF ve belgeleri sürükleyip bırakarak dönüştüren Windows uygulaması.' },
       ] },
-      { title: 'Etkinlikler', items: [
-        { name: '100 StaryUP Hackathon', note: '2026', text: 'Takımımla 48 saatte, lojistik işlerini otomatikleştiren bir yapay zekâ prototipi geliştirdik.' },
-        { name: 'Teknofest, yapay zekâ kategorisi', note: '2022–2024', text: 'Bilgisayarlı görüyle kanser tespiti projesi. Önce takım kaptanı, sonra takım üyesi.' },
-        { name: 'Deneyap Teknoloji Atölyeleri', note: '2021–2023', text: 'Robotik, nesnelerin interneti ve gömülü sistemler eğitimi.' },
-      ] },
     ],
   },
   en: {
@@ -54,11 +49,6 @@ const DATA = {
         { name: 'Beyaz Beton', tech: 'Flutter, Dart', text: 'A mobile app with live positions, arrival times and crowding estimates for Istanbul’s metrobus.' },
         { name: 'Tab2Share', tech: 'Rust, Tauri, React, TypeScript', link: LINKS.tab2share, text: 'A tab and chord editor for guitarists that exports tabs as transparent images for videos.' },
         { name: 'DragWheel', tech: 'C#, WPF', text: 'A Windows app that converts images, video, audio, PDF and documents by drag and drop.' },
-      ] },
-      { title: 'Activities', items: [
-        { name: '100 StaryUP Hackathon', note: '2026', text: 'My team built an AI prototype that automates logistics work in 48 hours.' },
-        { name: 'Teknofest, AI category', note: '2022–2024', text: 'A cancer detection project with computer vision. First team captain, then team member.' },
-        { name: 'Deneyap Technology Workshops', note: '2021–2023', text: 'Training in robotics, IoT and embedded systems.' },
       ] },
     ],
   },

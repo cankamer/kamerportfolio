@@ -24,17 +24,17 @@ const page = (d, lang) => `<!doctype html><html lang="${lang}"><meta charset="ut
 ${faces}
 @page{size:A4;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:400 9.5pt/1.35 SG,Arial,sans-serif;color:#101516;padding:12mm 15mm 7mm 25mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:400 10.8pt/1.46 SG,Arial,sans-serif;color:#101516;padding:17mm 15mm 8mm 25mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .wires{position:fixed;left:7mm;top:0;bottom:0;display:flex}.wires i{width:1.15mm;background:var(--c)}.wires i:nth-child(2){box-shadow:inset 0 0 0 .1mm #c9cdcb}
-header{display:flex;justify-content:space-between;align-items:end;padding-bottom:5mm}
+header{display:flex;justify-content:space-between;align-items:end;padding-bottom:7mm}
 h1{font:400 25pt/1 SGE}header p{margin-top:2mm;font-size:10.5pt}
 .links{text-align:right;line-height:1.5}a{color:inherit;text-decoration:none}
-section{display:grid;grid-template-columns:25mm 1fr;gap:0 5mm;border-top:.35mm solid #101516;padding:2.7mm 0 3mm}
-h2{font:700 9.6pt/1.4 SG}
-article+article{margin-top:2.5mm}article{break-inside:avoid}
-h3{font:700 10.6pt/1.3 SG}h3 span{font-weight:400;margin-left:2.4mm;color:#465053}h3 a{text-decoration:underline;text-decoration-thickness:.2mm;text-underline-offset:.7mm}
-ul{list-style:none}li{padding-left:3.2mm;position:relative;margin-top:.55mm}li::before{content:'';position:absolute;left:0;top:.62em;width:1.6mm;height:.35mm;background:#101516}
-.tech{color:#465053;font-size:8.8pt;margin-top:.4mm}
+section{display:grid;grid-template-columns:25mm 1fr;gap:0 5mm;border-top:.35mm solid #101516;padding:5.4mm 0 6.2mm}
+h2{font:700 10.9pt/1.4 SG}
+article+article{margin-top:5mm}article p,li{text-wrap:pretty}article{break-inside:avoid}
+h3{font:700 12pt/1.35 SG}h3 span{font-weight:400;margin-left:2.4mm;color:#465053}h3 a{text-decoration:underline;text-decoration-thickness:.2mm;text-underline-offset:.7mm}
+ul{list-style:none}li{padding-left:3.2mm;position:relative;margin-top:1.1mm}li::before{content:'';position:absolute;left:0;top:.62em;width:1.6mm;height:.35mm;background:#101516}
+.tech{color:#465053;font-size:9.9pt;margin-top:1mm}
 </style><div class="wires">${WIRES.map((c) => `<i style="--c:${c}"></i>`).join('')}</div>
 <header><div><h1>${esc(d.name)}</h1><p>${esc(d.role)}</p></div><div class="links"><a href="mailto:${d.email}">${d.email}</a><br>${d.links.map((l) => `<a href="${l}">${short(l)}</a>`).join('<br>')}</div></header>
 ${d.sections.map((s) => `<section><h2>${esc(s.title)}</h2><div>${s.items.map(item).join('')}</div></section>`).join('')}</html>`;
